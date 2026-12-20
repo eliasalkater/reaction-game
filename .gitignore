@@ -1,0 +1,11 @@
+# FPGA build outputs
+*.fs
+*_pnr.json
+reaction-game.json
+*module_export.json
+
+# simulation outputs
+*.out
+sim3
+sim/sim
+*.vcd

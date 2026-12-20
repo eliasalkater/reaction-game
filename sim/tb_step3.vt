@@ -1,0 +1,48 @@
+`timescale 1ns/1ps
+
+module tb_step3;
+
+    reg clk;
+    reg btn_n = 1'b1;
+    wire btn_pressed;
+
+    initial clk = 1'b0;
+
+    always #5 clk = ~clk;
+
+    step3_clean #(.DEBOUNCE_CYCLES(10)) dut (
+        .clk(clk),
+        .btn_n(btn_n),
+        .btn_pressed(btn_pressed)
+    );
+
+    initial begin
+
+        $monitor("Time: %0d | btn_n: %b | btn_pressed: %b | btn_stable: %b", $time, btn_n, btn_pressed, dut.btn_stable);
+
+        btn_n = 1'b1;
+        #100;
+        btn_n = 1'b0; // press
+        #10;
+        btn_n = 1'b1; // bounce off
+        #20;
+        btn_n = 1'b0; // bounce on
+        #30;
+        btn_n = 1'b1; // bounce off
+        #10;
+        btn_n = 1'b0; // settled on
+        #300;
+        btn_n = 1'b1; // release starts
+        #20;
+        btn_n = 1'b0; // bounce on
+        #10;
+        btn_n = 1'b1; // settle off
+        #300;
+
+        $finish;
+
+
+    end
+
+
+endmodule

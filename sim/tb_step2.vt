@@ -1,0 +1,24 @@
+`default_nettype none
+`timescale 1ns/1ps
+
+module tb_step2;
+
+    reg clk;
+    wire [5:0] led_n;
+
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    step2_blink #(.HALF_PERIOD(4)) dut (
+        .clk(clk),
+        .led_n(led_n)
+    );
+
+    initial begin
+        $monitor("t=%0t counter=%0d led0=%b", $time, dut.counter, led_n[0]);
+        #200;
+        $finish;
+
+
+    end
+endmodule

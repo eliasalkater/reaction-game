@@ -1,0 +1,5 @@
+{
+    "name": "reaction-game",
+    "includedFilePaths": ["rtl/step1_buttons.v"],
+    "top": "step2_blink"
+}

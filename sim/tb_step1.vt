@@ -1,0 +1,30 @@
+`default_nettype none
+
+module tb_step1;
+
+    reg btn1_n, btn2_n;
+    wire [5:0] led_n;
+
+    step1_buttons dut (
+        .btn1_n(btn1_n),
+        .btn2_n(btn2_n),
+        .led_n(led_n)
+    );
+
+    initial begin
+        btn1_n = 1'b1; btn2_n = 1'b1;
+        #10;
+        $display("btn1_n=%b btn2_n=%b led_n=%b", btn1_n, btn2_n, led_n);
+        btn1_n = 1'b1; btn2_n = 1'b0;
+        #10;
+        $display("btn1_n=%b btn2_n=%b led_n=%b", btn1_n, btn2_n, led_n);
+        btn1_n = 1'b0; btn2_n = 1'b1;
+        #10;
+        $display("btn1_n=%b btn2_n=%b led_n=%b", btn1_n, btn2_n, led_n);
+        btn1_n = 1'b0; btn2_n = 1'b0;
+        #10;
+        $display("btn1_n=%b btn2_n=%b led_n=%b", btn1_n, btn2_n, led_n);
+        $finish;
+    end
+
+endmodule
