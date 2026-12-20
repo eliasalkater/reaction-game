@@ -2,7 +2,7 @@
 
 module step3_top (
     input  wire       clk,     // 27 MHz, pin 52
-    input  wire       btn_n,   // raw button, active-low
+    input  wire       btn1_n,   // raw button, active-low
     output wire [5:0] led_n    // 6 LEDs, active-low
 );
 
@@ -12,7 +12,7 @@ module step3_top (
     // 1. The button cleaner (your module), default 10 ms debounce
     step3_clean u_button (
         .clk(clk),
-        .btn_n(btn_n),
+        .btn1_n(btn1_n),
         .btn_pressed(btn_pressed)
     );
 

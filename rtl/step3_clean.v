@@ -2,7 +2,7 @@
 
 module step3_clean #(parameter DEBOUNCE_CYCLES = 270_000) (
     input  wire clk,
-    input  wire btn_n,        // raw button: 0 = pressed (active-low)
+    input  wire btn1_n,        // raw button: 0 = pressed (active-low)
     output wire btn_pressed   // 1 for exactly ONE clock per real press
 );
 
@@ -15,7 +15,7 @@ module step3_clean #(parameter DEBOUNCE_CYCLES = 270_000) (
 
     always @(posedge clk) begin
 
-        sync[0] <= ~btn_n;
+        sync[0] <= ~btn1_n;
         sync[1] <= sync[0];
         btn_stable_prev <= btn_stable;
 
